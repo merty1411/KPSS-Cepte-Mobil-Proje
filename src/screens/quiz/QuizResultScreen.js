@@ -14,7 +14,7 @@ import {
 } from '../../components/ui';
 import { ROUTES } from '../../navigation/routes';
 import { formatDuration } from '../../utils/format';
-import { colors, subjectColors, spacing } from '../../theme';
+import { colors, fontFamily, fontWeight, subjectColors, spacing } from '../../theme';
 
 /**
  * Test Sonuç Ekranı
@@ -147,7 +147,14 @@ export default function QuizResultScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   heroCard: { marginBottom: spacing.xl, alignItems: 'center' },
   heroEyebrow: { color: colors.accent },
-  scoreText: { marginTop: spacing.xs, fontSize: 40, lineHeight: 48 },
+  scoreText: {
+    marginTop: spacing.xs,
+    fontSize: 40,
+    lineHeight: 48,
+    fontFamily: fontFamily.sans,
+    fontWeight: fontWeight.bold,
+    fontVariant: ['tabular-nums'],
+  },
   heroSubtitle: { color: colors.primaryMuted, marginTop: spacing.xs },
   sectionCard: { marginBottom: spacing.xl },
   breakdownDivider: {

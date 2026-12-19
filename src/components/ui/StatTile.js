@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import AppText from './AppText';
 import Card from './Card';
-import { spacing } from '../../theme';
+import { fontFamily, fontWeight, spacing } from '../../theme';
 
 /**
  * Tek bir istatistik değerini gösteren küçük kart.
@@ -42,7 +42,12 @@ export function StatGrid({ children, style }) {
 
 const styles = StyleSheet.create({
   card: { flex: 1 },
-  value: { marginTop: spacing.xs },
+  value: {
+    marginTop: spacing.xs,
+    fontFamily: fontFamily.sans,
+    fontWeight: fontWeight.bold,
+    fontVariant: ['tabular-nums'],
+  },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

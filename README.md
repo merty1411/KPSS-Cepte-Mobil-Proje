@@ -2,6 +2,9 @@
 
 React Native + Expo (SDK 58) ve Supabase (Auth + PostgreSQL) ile geliştirilen KPSS hazırlık ve soru çözme mobil uygulaması.
 
+- **Canlı Uygulama (Expo EAS Hosting):** https://merty1411-kpss-hazirlik.expo.app
+- **GitHub Deposu:** https://github.com/merty1411/KPSS-Cepte-Mobil-Proje
+
 ## Kurulum ve Çalıştırma
 
 ```bash

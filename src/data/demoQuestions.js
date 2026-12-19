@@ -9,7 +9,9 @@
  * PostgreSQL veritabanına aktarılabilir.
  */
 
-export const DEMO_QUESTIONS = [
+import { EXTRA_QUESTIONS } from './extraQuestions.js';
+
+const BASE_QUESTIONS = [
   // ======================== TARİH (14 soru) ========================
   {
     id: 'q-tar-01',
@@ -588,3 +590,6 @@ export const DEMO_QUESTIONS = [
     difficulty: 'orta',
   },
 ];
+
+export const DEMO_QUESTIONS = [...BASE_QUESTIONS, ...EXTRA_QUESTIONS];
+

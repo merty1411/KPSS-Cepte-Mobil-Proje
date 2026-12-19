@@ -12,7 +12,7 @@ export default function AuthHeader({ title, subtitle, showBrand = true }) {
         <View style={styles.brandRow}>
           <BrandMark size={44} />
           <View style={styles.brandText}>
-            <AppText variant="h3">KPSS Hazırlık</AppText>
+            <AppText variant="h3">KPSS Cepte</AppText>
             <AppText variant="caption" color="muted">
               Planlı çalış, düzenli ilerle
             </AppText>

@@ -4,6 +4,7 @@ import { ROUTES } from './routes';
 import { stackScreenOptions } from './navigationTheme';
 import LoginScreen from '../screens/auth/LoginScreen';
 import RegisterScreen from '../screens/auth/RegisterScreen';
+import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -15,6 +16,11 @@ export default function AuthNavigator() {
       <Stack.Screen
         name={ROUTES.REGISTER}
         component={RegisterScreen}
+        options={{ headerShown: true, title: '' }}
+      />
+      <Stack.Screen
+        name={ROUTES.FORGOT_PASSWORD}
+        component={ForgotPasswordScreen}
         options={{ headerShown: true, title: '' }}
       />
     </Stack.Navigator>

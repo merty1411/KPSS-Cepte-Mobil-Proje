@@ -7,8 +7,8 @@ import { ROUTES } from './routes';
 import { colors, fontFamily } from '../theme';
 import HomeScreen from '../screens/home/HomeScreen';
 import LessonsScreen from '../screens/lessons/LessonsScreen';
-import MistakesScreen from '../screens/mistakes/MistakesScreen';
-import StatisticsScreen from '../screens/statistics/StatisticsScreen';
+import MyTestsScreen from '../screens/tests/MyTestsScreen';
+import FavoritesScreen from '../screens/favorites/FavoritesScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
 
 const Tab = createBottomTabNavigator();
@@ -16,12 +16,15 @@ const Tab = createBottomTabNavigator();
 const TAB_CONFIG = {
   [ROUTES.HOME]: { label: 'Ana Sayfa', icon: 'home' },
   [ROUTES.LESSONS]: { label: 'Dersler', icon: 'library' },
-  [ROUTES.MISTAKES]: { label: 'Yanlışlarım', icon: 'close-circle' },
-  [ROUTES.STATISTICS]: { label: 'İstatistik', icon: 'stats-chart' },
+  [ROUTES.MY_TESTS]: { label: 'Testlerim', icon: 'document-text' },
+  [ROUTES.FAVORITES]: { label: 'Favoriler', icon: 'bookmark' },
   [ROUTES.PROFILE]: { label: 'Profil', icon: 'person' },
 };
 
-/** Ana alt sekme gezintisi. Her sekme kendi başlığını ekran içinde çizer. */
+/**
+ * Ana alt sekme gezintisi.
+ * Mevcut görsel tasarım (renkler, tipografi, yükseklik, ikon boyutu) birebir korunmuştur.
+ */
 export default function MainTabNavigator() {
   const insets = useSafeAreaInsets();
 
@@ -54,8 +57,8 @@ export default function MainTabNavigator() {
     >
       <Tab.Screen name={ROUTES.HOME} component={HomeScreen} />
       <Tab.Screen name={ROUTES.LESSONS} component={LessonsScreen} />
-      <Tab.Screen name={ROUTES.MISTAKES} component={MistakesScreen} />
-      <Tab.Screen name={ROUTES.STATISTICS} component={StatisticsScreen} />
+      <Tab.Screen name={ROUTES.MY_TESTS} component={MyTestsScreen} />
+      <Tab.Screen name={ROUTES.FAVORITES} component={FavoritesScreen} />
       <Tab.Screen name={ROUTES.PROFILE} component={ProfileScreen} />
     </Tab.Navigator>
   );

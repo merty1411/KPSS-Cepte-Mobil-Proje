@@ -5,8 +5,6 @@ import { NOT_CONFIGURED_MESSAGE, toTurkishErrorMessage } from '../utils/errors';
  * Kimlik doğrulama servisi
  * ------------------------
  * Ekranlar Supabase'i doğrudan çağırmaz; tüm auth işlemleri bu katmandan geçer.
- * Böylece arka uç değişse bile ekran kodları etkilenmez.
- *
  * Her fonksiyon `{ data, error }` döndürür; `error` Türkçe bir mesajdır.
  */
 
@@ -43,6 +41,24 @@ export async function signUpWithEmail({ fullName, email, password }) {
   }
 }
 
+export async function sendPasswordResetEmail(email) {
+  if (!supabase) return notConfigured();
+  try {
+    return wrap(await supabase.auth.resetPasswordForEmail(email.trim()));
+  } catch (e) {
+    return { data: null, error: toTurkishErrorMessage(e) };
+  }
+}
+
+export async function updatePassword(newPassword) {
+  if (!supabase) return notConfigured();
+  try {
+    return wrap(await supabase.auth.updateUser({ password: newPassword }));
+  } catch (e) {
+    return { data: null, error: toTurkishErrorMessage(e) };
+  }
+}
+
 export async function signOut() {
   if (!supabase) return { data: null, error: null };
   try {
@@ -54,7 +70,11 @@ export async function signOut() {
 
 export async function getCurrentSession() {
   if (!supabase) return { data: { session: null }, error: null };
-  return wrap(await supabase.auth.getSession());
+  try {
+    return wrap(await supabase.auth.getSession());
+  } catch (e) {
+    return { data: { session: null }, error: toTurkishErrorMessage(e) };
+  }
 }
 
 /**

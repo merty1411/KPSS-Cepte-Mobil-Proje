@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { View, Alert, StyleSheet } from 'react-native';
+import { View, Alert, Switch, StyleSheet } from 'react-native';
 import { AppText, Badge, Card, ListItem, Screen, ScreenHeader, SectionHeader } from '../../components/ui';
 import useAuth from '../../hooks/useAuth';
+import useAppData from '../../hooks/useAppData';
 import { ROUTES } from '../../navigation/routes';
 import { colors, fontFamily, spacing } from '../../theme';
 import { toUpperTr } from '../../utils/text';
@@ -15,11 +16,19 @@ function getInitials(name, email) {
 }
 
 export default function ProfileScreen({ navigation }) {
-  const { user, previewMode, signOut } = useAuth();
+  const { user, previewMode, isConfigured, signOut } = useAuth();
+  const { profile, updateUserProfile } = useAppData();
   const [signingOut, setSigningOut] = useState(false);
 
-  const fullName = user?.user_metadata?.full_name;
-  const email = user?.email;
+  const fullName = profile?.full_name || user?.user_metadata?.full_name || '';
+  const email = profile?.email || user?.email || '';
+  const dailyGoal = profile?.daily_goal ?? 20;
+  const notificationsEnabled = profile?.notifications_enabled ?? true;
+
+  const handleToggleNotifications = async (value) => {
+    const res = await updateUserProfile({ notifications_enabled: value });
+    if (res.error) Alert.alert('Hata', res.error);
+  };
 
   const confirmSignOut = () => {
     Alert.alert('Çıkış yap', 'Hesabından çıkış yapmak istediğine emin misin?', [
@@ -52,7 +61,12 @@ export default function ProfileScreen({ navigation }) {
                 {email}
               </AppText>
             ) : null}
-            {previewMode ? <Badge label="Geliştirme önizlemesi" tone="warning" style={styles.badge} /> : null}
+            <View style={styles.badgeRow}>
+              <Badge label={`Günlük hedef: ${dailyGoal} soru`} tone="primary" />
+              {previewMode ? (
+                <Badge label="Demo modu" tone="warning" style={{ marginLeft: spacing.xs }} />
+              ) : null}
+            </View>
           </View>
         </View>
       </Card>
@@ -60,15 +74,17 @@ export default function ProfileScreen({ navigation }) {
       <SectionHeader title="Çalışma" />
       <Card padding="none" style={styles.menuCard}>
         <View style={styles.menuInner}>
-          <ListItem icon="bookmark-outline" title="Favorilerim" onPress={() => navigation.navigate(ROUTES.FAVORITES)} />
           <ListItem
             icon="close-circle-outline"
+            iconColor={colors.danger}
+            iconBackground={colors.dangerSoft}
             title="Yanlışlarım"
-            showDivider
             onPress={() => navigation.navigate(ROUTES.MISTAKES)}
           />
           <ListItem
             icon="stats-chart-outline"
+            iconColor={colors.success}
+            iconBackground={colors.successSoft}
             title="İstatistikler"
             showDivider
             onPress={() => navigation.navigate(ROUTES.STATISTICS)}
@@ -76,13 +92,48 @@ export default function ProfileScreen({ navigation }) {
         </View>
       </Card>
 
-      <SectionHeader title="Hesap" />
+      <SectionHeader title="Tercihler ve Hesap" />
       <Card padding="none" style={styles.menuCard}>
         <View style={styles.menuInner}>
+          <ListItem
+            icon="create-outline"
+            title="Profil ve Günlük Hedef"
+            subtitle={`Günlük hedef: ${dailyGoal} soru`}
+            onPress={() => navigation.navigate(ROUTES.EDIT_PROFILE)}
+          />
+          <ListItem
+            icon="notifications-outline"
+            title="Çalışma Hatırlatıcıları"
+            subtitle={notificationsEnabled ? 'Açık' : 'Kapalı'}
+            showDivider
+            showChevron={false}
+            right={
+              <Switch
+                value={notificationsEnabled}
+                onValueChange={handleToggleNotifications}
+                trackColor={{ false: colors.borderStrong, true: colors.primaryLight }}
+                thumbColor={colors.surface}
+              />
+            }
+          />
+          <ListItem
+            icon="key-outline"
+            title="Şifre Değiştir"
+            showDivider
+            onPress={() => navigation.navigate(ROUTES.CHANGE_PASSWORD)}
+          />
+          <ListItem
+            icon="cloud-outline"
+            title="Veri Kaynağı"
+            subtitle={isConfigured ? 'Supabase PostgreSQL (Bağlı)' : 'Yerel Demo Deposu (Supabase bekleniyor)'}
+            showDivider
+            showChevron={false}
+          />
           <ListItem
             icon="log-out-outline"
             title={signingOut ? 'Çıkış yapılıyor…' : 'Çıkış yap'}
             destructive
+            showDivider
             showChevron={false}
             onPress={signingOut ? undefined : confirmSignOut}
           />
@@ -90,7 +141,7 @@ export default function ProfileScreen({ navigation }) {
       </Card>
 
       <AppText variant="caption" color="muted" align="center" style={styles.version}>
-        Sürüm {appConfig.expo.version}
+        KPSS Cepte · Sürüm {appConfig.expo.version}
       </AppText>
     </Screen>
   );
@@ -109,7 +160,7 @@ const styles = StyleSheet.create({
   },
   avatarText: { color: colors.textOnPrimary, fontFamily: fontFamily.serif, fontSize: 22, fontWeight: '700' },
   userTexts: { flex: 1, marginLeft: spacing.lg },
-  badge: { marginTop: spacing.xs },
+  badgeRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.xs },
   menuCard: { marginBottom: spacing.lg },
   menuInner: { paddingHorizontal: spacing.lg },
   version: { marginTop: spacing.lg },

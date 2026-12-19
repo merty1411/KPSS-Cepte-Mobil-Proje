@@ -1,39 +1,35 @@
-# KPSS Hazırlık
+# KPSS Cepte
 
-React Native + Expo (SDK 58) ile geliştirilen KPSS hazırlık uygulaması.
+React Native + Expo (SDK 58) ve Supabase (Auth + PostgreSQL) ile geliştirilen KPSS hazırlık ve soru çözme mobil uygulaması.
 
-## Çalıştırma
+## Kurulum ve Çalıştırma
 
 ```bash
 npm install
-cp .env.example .env.local   # Supabase bilgilerini girin (isteğe bağlı)
+cp .env.example .env.local   # Supabase URL ve Publishable/Anon Key bilgilerini girin
 npx expo start               # Expo Go ile QR kodu okutun
 ```
 
-Supabase bilgileri girilmeden de uygulama açılır; giriş ekranında uyarı gösterilir.
-Geliştirme modunda "Önizleme ile devam et" ile ana ekranlar incelenebilir
-(sahte veri yoktur, üretim derlemesinde bu seçenek görünmez).
+## Supabase Kurulumu
 
-## Klasör yapısı
+1. Supabase Dashboard > **SQL Editor** ekranını açın.
+2. Önce [`supabase/schema.sql`](./supabase/schema.sql) dosyasını çalıştırın (tablolar, trigger ve RLS politikaları).
+3. Ardından [`supabase/seed.sql`](./supabase/seed.sql) dosyasını çalıştırın (dersler, 22 konu ve 44 özgün örnek soru).
+4. **Project Settings > API** bölümündeki `Project URL` ve `Publishable / anon key` değerlerini `.env.local` dosyasına yazın.
+5. Sunucuyu önbelleği temizleyerek başlatın: `npx expo start -c`.
 
-```
-App.js                     Global sağlayıcılar (SafeArea, Auth) + RootNavigator
-src/
-  theme/                   Tasarım belirteçleri: renk, tipografi, boşluk, gölge
-  components/
-    ui/                    Genel tasarım sistemi bileşenleri (Button, Card, TextField…)
-    common/                Uygulamaya özgü ortak parçalar (BrandMark, LoadingView)
-    auth/ home/ lessons/   Özellik bazlı küçük bileşenler
-  navigation/              Root / Auth / App (stack) / MainTab navigatörleri, rota adları
-  screens/<özellik>/       Ekranlar (yalnızca UI + hook kullanımı)
-  context/                 AuthContext (oturum durumu)
-  hooks/                   useAuth
-  services/                Supabase'e erişen tek katman (authService)
-  lib/                     Supabase istemcisi
-  config/                  Ortam değişkenleri
-  constants/               Ders yapısı (müfredat başlıkları)
-  utils/                   Doğrulama, hata çevirisi, metin yardımcıları
-```
+> Supabase bilgileri henüz girilmediyse uygulama çökmez; giriş ekranında geliştirme amaçlı **"Önizleme ile devam et"** seçeneğiyle yerel demo deposu (`AsyncStorage`) üzerinden tüm özellikler test edilebilir.
 
-Veri akışı: `Ekran → hook/context → services → lib/supabase`.
-Yeni bir özellik (ör. sorular) için `services/questionService.js` eklenip ekranlarda kullanılır.
+## Mimari
+
+Veri akışı: `Ekran → Hook / Context → Services → Supabase (veya Demo Store)`
+
+- `supabase/` – PostgreSQL şeması, RLS politikaları ve özgün soru seed SQL dosyaları
+- `src/theme/` – Renk paleti, tipografi, boşluk, gölge ve ders renkleri
+- `src/components/ui/` – 15 temel tasarım sistemi bileşeni
+- `src/components/quiz/` – Soru seçenekleri ve çözüm açıklaması bileşenleri
+- `src/components/stats/` – Son 7 gün çubuk grafiği
+- `src/navigation/` – Auth, MainTabs (5 sekme) ve App Stack navigatörleri
+- `src/screens/` – Giriş, Kayıt, Şifremi Unuttum, Şifre Değiştir, Ana Sayfa, Dersler, Konular, Test, Test Sonucu, Testlerim, Favoriler, Soru Detayı, Yanlışlarım, İstatistikler, Profil, Profili Düzenle
+- `src/services/` – `authService`, `curriculumService`, `quizService`, `favoriteService`, `statsService`, `profileService`, `demoStore`
+- `src/data/` – Supabase bağlanmadığında kullanılan açıkça ayrılmış demo müfredat ve soru bankası

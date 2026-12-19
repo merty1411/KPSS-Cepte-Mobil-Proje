@@ -73,6 +73,17 @@ export default function LoginScreen({ navigation }) {
         onSubmitEditing={handleSubmit}
       />
 
+      <Pressable
+        onPress={() => navigation.navigate(ROUTES.FORGOT_PASSWORD)}
+        hitSlop={8}
+        accessibilityRole="link"
+        style={styles.forgotLink}
+      >
+        <AppText variant="caption" color="brand" style={{ fontWeight: '600' }}>
+          Şifremi unuttum
+        </AppText>
+      </Pressable>
+
       <Button title="Giriş Yap" onPress={handleSubmit} loading={submitting} style={styles.submit} />
 
       <View style={styles.footer}>
@@ -99,6 +110,7 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  forgotLink: { alignSelf: 'flex-end', marginTop: -spacing.sm, marginBottom: spacing.md },
   submit: { marginTop: spacing.sm },
   footer: {
     flexDirection: 'row',

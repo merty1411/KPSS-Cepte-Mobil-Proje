@@ -37,6 +37,8 @@ export function AuthProvider({ children }) {
 
   const signIn = useCallback((credentials) => authService.signInWithEmail(credentials), []);
   const signUp = useCallback((payload) => authService.signUpWithEmail(payload), []);
+  const sendPasswordReset = useCallback((email) => authService.sendPasswordResetEmail(email), []);
+  const updatePassword = useCallback((newPassword) => authService.updatePassword(newPassword), []);
 
   const signOut = useCallback(async () => {
     setPreviewMode(false);
@@ -58,10 +60,12 @@ export function AuthProvider({ children }) {
       canUsePreview: __DEV__ && !isSupabaseConfigured,
       signIn,
       signUp,
+      sendPasswordReset,
+      updatePassword,
       signOut,
       enterPreview,
     }),
-    [session, initializing, previewMode, signIn, signUp, signOut, enterPreview]
+    [session, initializing, previewMode, signIn, signUp, sendPasswordReset, updatePassword, signOut, enterPreview]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

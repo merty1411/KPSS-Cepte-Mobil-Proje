@@ -1,7 +1,12 @@
-import 'expo-sqlite/localStorage/install';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { createClient } from '@supabase/supabase-js';
 import { env, isSupabaseConfigured } from '../config/env';
+
+// Mobilde oturumu cihazda saklamak için expo-sqlite localStorage kurulumu;
+// web tarayıcısında window.localStorage zaten yerleşiktir.
+if (Platform.OS !== 'web') {
+  require('expo-sqlite/localStorage/install');
+}
 
 /**
  * Supabase istemcisi

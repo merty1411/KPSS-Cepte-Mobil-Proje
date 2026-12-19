@@ -24,6 +24,12 @@
     "plugins": [
       "expo-sqlite",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c9ba8cb2-f892-4a74-9cb9-78d4b4e67dde"
+      }
+    },
+    "owner": "merty1411"
   }
 }
